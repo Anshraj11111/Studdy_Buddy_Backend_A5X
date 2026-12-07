@@ -48,6 +48,7 @@ import {
   // Quiz Attempts & Results
   getQuizAttempts,
   getQuizAttemptDetail,
+  deleteQuizAttempt,
   getQuizStats,
 } from '../controllers/admin.controller.js';
 
@@ -64,6 +65,15 @@ const adminAuth = (req, res, next) => {
   if (!secret || secret !== expected) {
     return res.status(401).json({ success: false, error: { message: 'Unauthorized' } });
   }
+  
+  // Set a mock admin user object with a valid ObjectId for routes that need req.user
+  // Using a fixed ObjectId that represents the admin system user
+  req.user = {
+    _id: '000000000000000000000000', // Valid ObjectId format (24 hex chars)
+    role: 'admin',
+    name: 'Admin User'
+  };
+  
   next();
 };
 
@@ -131,6 +141,7 @@ router.get('/modules/:moduleId/lectures', getModuleLectures);
 // Quiz attempts & results routes
 router.get('/quiz-attempts', getQuizAttempts);
 router.get('/quiz-attempts/:id', getQuizAttemptDetail);
+router.delete('/quiz-attempts/:id', deleteQuizAttempt);
 router.get('/quiz-stats', getQuizStats);
 
 export default router;

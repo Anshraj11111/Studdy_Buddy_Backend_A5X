@@ -1845,3 +1845,33 @@ export const getQuizStats = async (req, res) => {
     });
   }
 };
+
+// Delete quiz attempt
+exports.deleteQuizAttempt = async (req, res) => {
+  try {
+    const { attemptId } = req.params;
+    
+    const QuizAttempt = req.db.model('QuizAttempt');
+    
+    const attempt = await QuizAttempt.findByIdAndDelete(attemptId);
+    
+    if (!attempt) {
+      return res.status(404).json({ 
+        success: false, 
+        message: 'Quiz attempt not found' 
+      });
+    }
+    
+    res.json({ 
+      success: true, 
+      message: 'Quiz attempt deleted successfully' 
+    });
+  } catch (error) {
+    console.error('Delete quiz attempt error:', error);
+    res.status(500).json({ 
+      success: false, 
+      message: 'Server error', 
+      error: error.message 
+    });
+  }
+};
