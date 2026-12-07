@@ -1849,11 +1849,9 @@ export const getQuizStats = async (req, res) => {
 // Delete quiz attempt
 export const deleteQuizAttempt = async (req, res) => {
   try {
-    const { attemptId } = req.params;
+    const QuizAttempt = (await import('../models/QuizAttempt.js')).default;
     
-    const QuizAttempt = req.db.model('QuizAttempt');
-    
-    const attempt = await QuizAttempt.findByIdAndDelete(attemptId);
+    const attempt = await QuizAttempt.findByIdAndDelete(req.params.id);
     
     if (!attempt) {
       return res.status(404).json({ 
