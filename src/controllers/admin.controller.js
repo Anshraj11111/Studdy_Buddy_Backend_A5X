@@ -1847,7 +1847,7 @@ export const getQuizStats = async (req, res) => {
 };
 
 // Delete quiz attempt
-exports.deleteQuizAttempt = async (req, res) => {
+export const deleteQuizAttempt = async (req, res) => {
   try {
     const { attemptId } = req.params;
     
