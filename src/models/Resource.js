@@ -72,8 +72,8 @@ const resourceSchema = new mongoose.Schema(
       default: 0, // Order within module
     },
     duration: {
-      type: String, // e.g., "58m", "1h 04m"
-      default: '',
+      type: Number, // Duration in seconds
+      default: 0,
     },
     lectureDate: {
       type: Date,
